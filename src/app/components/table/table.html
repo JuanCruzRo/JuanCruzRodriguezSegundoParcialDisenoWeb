@@ -1,0 +1,59 @@
+<h1>Tabla de álbumes</h1>
+
+<table id="table">
+  <thead>
+    <tr>
+      <th style="border: 1px solid">ID</th>
+      <th style="border: 1px solid">TÍTULO</th>
+      <th style="border: 1px solid">URL</th>
+      <th style="border: 1px solid">THUMBNAIL</th>
+      <th style="border: 1px solid"></th>
+      <th style="border: 1px solid"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let album of list">
+      <td>{{ album.albumId }}</td>
+      <td>{{ album.title }}</td>
+      <td>{{ album.url }}</td>
+      <td>{{ album.thumbnailUrl }}</td>
+      <td><button (click)="delete(album.albumId)">Eliminar</button></td>
+      <td><button (click)="view(album)">Ver</button></td>
+    </tr>
+  </tbody>
+
+  <tfoot>
+    <tr>
+      <td><input type="number" placeholder="ID" [(ngModel)]="album.albumId"></td>
+      <td><input placeholder="Titulo" #nameInput [(ngModel)]="album.title"></td>
+      <td><input placeholder="URL" [(ngModel)]="album.url"></td>
+      <td><input placeholder="URL de imagen" [(ngModel)]="album.thumbnailUrl"></td>
+      <td><button (click)="save()">Agregar</button></td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+
+<div class="custom-modal-backdrop" *ngIf="albumIdModal" (click)="cancelView()">
+  <div class="custom-modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">Detalle / edición de álbum</h2>
+    </div>
+
+  <div class="modal-body">
+    <div class="field">
+      <label>ID:</label>
+      <input type="number" [(ngModel)]="albumIdModal">
+    </div>
+      <div class="field"><label>Titulo:</label><input [(ngModel)]="titleModal"></div>
+      <div class="field"><label>URL:</label><input [(ngModel)]="urlModal"></div>
+      <div class="field"><label>URL de imagen:</label><input [(ngModel)]="thumbnailUrlModal"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="cancelView()">Cancelar</button>
+      <button class="btn btn-primary" (click)="edit()">Confirmar</button>
+    </div>
+  </div>
+</div>

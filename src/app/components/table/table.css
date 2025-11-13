@@ -1,0 +1,81 @@
+.centered {
+  margin: 0 auto;
+}
+table {
+  margin: 24px auto;
+  border-collapse: collapse;
+  max-width: 900px;
+  font-size: 0.9rem;
+}
+
+h1 {
+  text-align: center;
+}
+
+th,
+td {
+  border: 1px solid #c9c9c9;
+  padding: 6px 10px;
+}
+
+thead tr th {
+  background-color: #f7f7f7;
+}
+
+tbody tr:first-child td {
+  border-top: 2px solid #6c757d;
+}
+
+.readonly-text {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+}
+
+.modal-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8px;
+  column-gap: 24px;
+}
+
+.modal-body .field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-body label {
+  font-weight: 500;
+}
+
+.modal-body input[type="text"],
+.modal-body input[type="number"] {
+  min-width: 180px;
+}
+
+.custom-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.custom-modal-dialog {
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 8px;
+  min-width: 360px;
+  max-width: 520px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
